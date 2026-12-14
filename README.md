@@ -11,15 +11,21 @@ pipe that never sees a key, a name, or a single byte of plaintext.
 `cloudflared` is on PATH it also opens a public tunnel — your computer is
 online, reachable at a real `https://` URL, no router config needed.
 
-**Netlify front door:** `deploy-netlify.bat` puts the client + the rotating
-door on Netlify (`https://<you>.netlify.app/x/<token>/`). Netlify can't run
-WebSockets, so the ciphertext **relay stays on your machine** behind the
-cloudflared tunnel — the edge function gates entry, and the posted links
-carry the relay origin as an HMAC-signed `?r=` param so nobody can re-point
-them. Netlify sees static files; Cloudflare sees ciphertext; only the two
-endpoints ever see plaintext. Needs one `netlify login` (free account) and
-`server/secret.txt` — the pinned door secret — set as `ERUS_SECRET` on
-Netlify (the bat does both).
+**GitHub Pages front door:** `deploy-github.bat` publishes `site/` via GitHub
+Actions (`https://<you>.github.io/<repo>/`). Pages is pure static hosting —
+no server logic — so links carry the door as `?d=<token>&r=<relay>`; the
+page loads for anyone, but without a fresh token the relay handshake is
+refused and the app sits inert at "offline" (the *real* gate is the relay's
+`?k=` check, not the page). Needs `gh auth login` once (GitHub CLI), a public
+repo, and `start-erus.bat` running for the relay.
+
+**Netlify front door (alternative):** `deploy-netlify.bat` puts the client +
+the rotating door on Netlify (`https://<you>.netlify.app/x/<token>/`).
+Netlify can't run WebSockets, so the ciphertext **relay stays on your
+machine** behind the cloudflared tunnel — the edge function gates entry, and
+the posted links carry the relay origin as an HMAC-signed `?r=` param so
+nobody can re-point them. Needs one `netlify login` (free account) and
+`server/secret.txt` set as `ERUS_SECRET` on Netlify (the bat does both).
 
 ## The rotating door
 
@@ -40,11 +46,11 @@ HMAC of a per-boot secret + the current 10-minute time bucket:
   `ERUS_BASE`) to your public tunnel/onion URL and the embed image + link
   become publicly reachable.
 - **Split deployment:** with `server/site-url.txt` (or `ERUS_SITE`) set to
-  your Netlify URL, Discord posts + console `net` lines point at Netlify and
-  append `?r=<relay>&rs=<sig>`. The edge function mints/verifies tokens with
-  the same secret — pin it via `server/secret.txt` locally and `ERUS_SECRET`
-  on Netlify. Without a pinned secret the relay generates a per-boot one
-  (local-only mode).
+  your Netlify/GitHub URL, Discord posts + console `net` lines point there.
+  Netlify: `/x/<tok>/?r=<relay>&rs=<sig>` (edge-verified). GitHub Pages:
+  `/?d=<tok>&r=<relay>` (no edge exists, so `r` can't be signed there — the
+  relay is untrusted by design anyway). The `?d=`/token value doubles as the
+  relay's `?k=` handshake credential — same `server/secret.txt`.
 - Tunable: `ERUS_DOOR_TTL` (seconds per token), `ERUS_ENTRY_GRACE`,
   `ERUS_WS_GRACE` (buckets).
 
@@ -158,6 +164,7 @@ site/                 everything Netlify serves (and what the relay serves)
   i/door.png          generated logo — the one ungated asset
 netlify.toml          publish=site, edge fn dir
 netlify/edge-functions/door.js   the rotating door, Deno/WebCrypto flavor
+.github/workflows/pages.yml      github pages deploy of site/
 server/server.js      dumb stateless relay + static host (deps: ws)
 server/online.js      cloudflared wrapper — keeps the tunnel alive
 test/                 node test harnesses — run `node test/crypto.test.mjs`,
