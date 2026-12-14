@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="referrer" content="no-referrer">
+<title>ENCRYPTED R US</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23060807'/%3E%3Cpath d='M4 7V5a4 4 0 018 0v2h1v7H3V7h1zm2 0h4V5a2 2 0 00-4 0v2z' fill='%2359ffa0'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- onboarding -->
+<div id="boot">
+  <div class="boot-box">
+    <pre class="boot-logo">
+███████╗███╗   ██╗ ██████╗██████╗ ██╗   ██╗██████╗ ████████╗███████╗██████╗
+██╔════╝████╗  ██║██╔════╝██╔══██╗╚██╗ ██╔╝██╔══██╗╚══██╔══╝██╔════╝██╔══██╗
+█████╗  ██╔██╗ ██║██║     ██████╔╝ ╚████╔╝ ██████╔╝   ██║   █████╗  ██║  ██║
+██╔══╝  ██║╚██╗██║██║     ██╔══██╗  ╚██╔╝  ██╔═══╝    ██║   ██╔══╝  ██║  ██║
+███████╗██║ ╚████║╚██████╗██║  ██║   ██║   ██║        ██║   ███████╗██████╔╝
+╚══════╝╚═╝  ╚═══╝ ╚═════╝╚═╝  ╚═╝   ╚═╝   ╚═╝        ╚═╝   ╚══════╝╚═════╝
+                        R  U S</pre>
+    <div id="boot-form">
+      <label class="dim">callsign — pick any name. your device supplies the identity.</label>
+      <div class="boot-row">
+        <input id="name-in" class="in" maxlength="24" placeholder="e.g. spectre" autocomplete="off" spellcheck="false">
+        <button id="name-go" class="btn">forge identity</button>
+      </div>
+      <label class="restore">
+        <input type="file" id="restore-in" accept=".key">
+        <span>or restore a recovery key →</span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- app shell -->
+<div id="scrim"></div>
+<div id="shell">
+  <aside id="side">
+    <div class="brand">
+      <span class="brand-mark">▓▒░</span>
+      <div>
+        <div class="brand-name">ENCRYPTED R US</div>
+        <div class="brand-sub">nothing leaves in the clear</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">rooms <button id="join-btn" class="ghost">+ join / create</button></div>
+      <div id="room-list" class="nav-list"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">direct wires</div>
+      <div id="dm-list" class="nav-list"></div>
+    </div>
+
+    <div class="side-foot">
+      <div class="me"><span id="me-chip"></span></div>
+      <div class="relay"><span id="relay-dot" class="led r"></span><span id="relay-txt">offline</span></div>
+      <div class="foot-btns">
+        <button id="set-btn" class="ghost">settings</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="mob-top">
+      <button id="menu-btn" class="ghost">☰</button>
+      <span class="mob-brand">ENCRYPTED R US</span>
+    </div>
+    <div id="empty">
+      <div class="empty-in">
+        <div class="empty-glyph">░▒▓█</div>
+        <p>the wire is quiet.</p>
+        <p class="dim">join a room with an invite code, or make one and pass the code out of band.<br>
+        nothing here is stored anywhere except encrypted on this machine.</p>
+        <button class="btn" onclick="document.getElementById('join-btn').click()">open a channel</button>
+      </div>
+    </div>
+
+    <div id="chat">
+      <header id="chat-head">
+        <div>
+          <div id="chat-title"></div>
+          <div id="chat-sub" class="dim"></div>
+        </div>
+        <div class="head-right">
+          <span id="member-count" class="dim"></span>
+          <button id="verify-btn" class="ghost">verify</button>
+        </div>
+      </header>
+
+      <div id="main-row">
+        <div id="msgs"></div>
+        <aside id="roster-wrap"><div class="sec-h">on this channel</div><div id="roster"></div></aside>
+      </div>
+
+      <footer id="composer">
+        <input type="file" id="file-in" accept="image/*" hidden>
+        <button id="attach-btn" class="ghost" title="send an image — sealed end-to-end">⌘</button>
+        <select id="burn" class="in sel" title="burn messages after">
+          <option value="0">burn: off</option>
+          <option value="30">burn: 30s</option>
+          <option value="300">burn: 5m</option>
+          <option value="3600">burn: 1h</option>
+        </select>
+        <input id="composer-in" class="in" placeholder="type. enter sends. everything is sealed before it leaves." autocomplete="off" spellcheck="false">
+        <button id="send-btn" class="btn">transmit</button>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<div id="modal"><div id="modal-box"></div></div>
+<div id="imgview"><img id="imgview-img" alt=""></div>
+
+<script src="js/crypto.js"></script>
+<script src="js/identity.js"></script>
+<script src="js/store.js"></script>
+<script src="js/protocol.js"></script>
+<script src="js/net.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

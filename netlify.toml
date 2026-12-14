@@ -1,0 +1,7 @@
+[build]
+  publish = "site"
+  edge_functions = "netlify/edge-functions"
+
+[dev]
+  framework = "#static"
+  publish = "site"

@@ -1,0 +1,9 @@
+node_modules/
+server/node_modules/
+server/current-door-*.txt
+server/webhook.txt
+server/base-url.txt
+server/secret.txt
+server/site-url.txt
+.netlify/
+.env
