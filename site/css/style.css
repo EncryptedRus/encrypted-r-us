@@ -70,6 +70,7 @@ body::after {
   text-shadow: 0 0 12px rgba(89,255,160,.35); white-space: pre; overflow: hidden;
   margin-bottom: 26px; user-select: none;
 }
+.boot-tag { color: var(--dim); font-size: 12px; margin: -14px 0 22px; }
 #boot-form { display: none; }
 #boot-form > label { display: block; margin-bottom: 8px; }
 .boot-row { display: flex; gap: 10px; }
